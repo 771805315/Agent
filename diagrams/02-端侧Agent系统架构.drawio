@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" agent="deck-generator" version="24.0.0">
+  <diagram id="arch" name="端侧Agent系统架构">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="家庭端侧 Agent 系统架构（去黑话 · 子系统划分与数据流）" style="text;html=1;fontSize=20;fontStyle=1;fontColor=#0E1E3C;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gcsop" value="GC-SOP 约束层：架构防腐 · 流程合规 · 文档去黑话（贯穿全流程的行为规范）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5E8;strokeColor=#FF9F1C;strokeWidth=2;dashed=1;fontColor=#B25E00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="1050" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="perc" value="感知子系统&#10;&#10;多源传感采集&#10;（温湿度 / 人员存在）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#162A4E;strokeColor=#2D6CDF;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;fontStyle=1;verticalAlign=top;spacingTop=16;" vertex="1" parent="1">
+          <mxGeometry x="80" y="190" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" value="规划子系统&#10;&#10;实时策略生成&#10;（意图理解 / 决策）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#162A4E;strokeColor=#12B5A5;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;fontStyle=1;verticalAlign=top;spacingTop=16;" vertex="1" parent="1">
+          <mxGeometry x="435" y="190" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="exec" value="执行子系统&#10;&#10;主动服务下发&#10;（设备控制 / 反馈）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#162A4E;strokeColor=#2FBF71;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;fontStyle=1;verticalAlign=top;spacingTop=16;" vertex="1" parent="1">
+          <mxGeometry x="790" y="190" width="300" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d1" value="感知数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FF9F1C;strokeWidth=3;endArrow=block;endFill=1;fontColor=#636E82;fontSize=12;" edge="1" parent="1" source="perc" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="执行策略" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FF9F1C;strokeWidth=3;endArrow=block;endFill=1;fontColor=#636E82;fontSize=12;" edge="1" parent="1" source="plan" target="exec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="harness" value="嵌入式 Harness 运行基座：轻量化 · 事件驱动 · 资源可裁剪（弱算力 / 低延迟 / 高隐私）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#2D6CDF;strokeWidth=2;fontColor=#0E1E3C;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="370" width="1050" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b1" style="html=1;strokeColor=#9AA5B8;strokeWidth=1.5;endArrow=open;dashed=1;" edge="1" parent="1" source="harness" target="perc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" style="html=1;strokeColor=#9AA5B8;strokeWidth=1.5;endArrow=open;dashed=1;" edge="1" parent="1" source="harness" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" style="html=1;strokeColor=#9AA5B8;strokeWidth=1.5;endArrow=open;dashed=1;" edge="1" parent="1" source="harness" target="exec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="主动服务闭环：设备感知 → 实时规划 → 主动执行；各子系统按 SDD 详细设计，代码开发与架构视图保持一致。" style="text;html=1;fontSize=13;fontColor=#636E82;align=left;" vertex="1" parent="1">
+          <mxGeometry x="60" y="450" width="1050" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net" agent="deck-generator" version="24.0.0">
+  <diagram id="core-loop" name="核心闭环">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="核心方法论与闭环逻辑：用确定性流程约束不确定性生成" style="text;html=1;fontSize=20;fontStyle=1;fontColor=#0E1E3C;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="900" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flowlabel" value="总方法论" style="text;html=1;fontSize=13;fontStyle=1;fontColor=#636E82;align=left;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="洞察先行&#10;借鉴业界最佳实践" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#2D6CDF;strokeColor=none;fontColor=#FFFFFF;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="122" width="250" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="架构定义&#10;去黑话的顶层抽象" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#12B5A5;strokeColor=none;fontColor=#FFFFFF;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="122" width="250" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="规范驱动&#10;GC-SOP 约束执行" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FF9F1C;strokeColor=none;fontColor=#FFFFFF;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="122" width="250" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="looplabel" value="核心闭环逻辑" style="text;html=1;fontSize=13;fontStyle=1;fontColor=#636E82;align=left;" vertex="1" parent="1">
+          <mxGeometry x="60" y="240" width="200" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="harness" value="嵌入式 Harness&#10;（肉身 · 物理执行环境）&#10;&#10;轻量化 · 事件驱动 · 资源可裁剪" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#2D6CDF;strokeWidth=2;fontColor=#0E1E3C;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="60" y="280" width="300" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="gcsop" value="GC-SOP Skill 体系&#10;（大脑 · 行为规范约束）&#10;&#10;公司流程 · 端侧约束 · 编码规范 → 可执行规则" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5E8;strokeColor=#FF9F1C;strokeWidth=2;fontColor=#0E1E3C;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="435" y="280" width="300" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" value="AI 在正确轨道上&#10;生成可靠代码&#10;&#10;符合产业标准 · 可评审 · 可复现" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F9F0;strokeColor=#2FBF71;strokeWidth=2;fontColor=#0E1E3C;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="810" y="280" width="300" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FF9F1C;strokeWidth=3;endArrow=block;endFill=1;" edge="1" parent="1" source="harness" target="gcsop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FF9F1C;strokeWidth=3;endArrow=block;endFill=1;" edge="1" parent="1" source="gcsop" target="ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="Harness 提供「肉身」，GC-SOP 提供「大脑约束」，让 AI 在正确的轨道上生成代码。" style="text;html=1;fontSize=13;fontColor=#636E82;align=left;" vertex="1" parent="1">
+          <mxGeometry x="60" y="470" width="1050" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

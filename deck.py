@@ -344,64 +344,75 @@ def build_p1(prs):
     header(s, "第一章 · 背景、痛点与目标", "时代机遇与产业鸿沟", BLUE)
 
     # 冲突横幅
-    y0 = 1.8
-    card(s, 0.7, y0, 5.75, 0.95, radius=0.1)
-    rect(s, 0.7, y0, 0.14, 0.95, fill=GREEN)
-    text(s, 1.0, y0 + 0.12, 5.3, 0.4, [P([("外面很精彩", 15, INK, True),
+    y0 = 1.78
+    card(s, 0.7, y0, 5.75, 0.86, radius=0.1)
+    rect(s, 0.7, y0, 0.14, 0.86, fill=GREEN)
+    text(s, 1.0, y0 + 0.1, 5.3, 0.4, [P([("外面很精彩", 15, INK, True),
          ("   通用框架繁荣", 11.5, GRAY, False)])])
-    text(s, 1.0, y0 + 0.52, 5.3, 0.35,
-         [P([("2026 智能体爆发元年，通用框架能力空前繁荣", 11, GRAY, False)])])
+    text(s, 1.0, y0 + 0.47, 5.3, 0.35,
+         [P([("2026 智能体爆发元年，通用能力空前繁荣", 11, GRAY, False)])])
 
-    vs = shape(s, MSO_SHAPE.OVAL, 6.32, y0 + 0.19, 0.58, 0.58, fill=NAVY)
-    text(s, 6.32, y0 + 0.19, 0.58, 0.58, [P([("VS", 13, WHITE, True)], align=PP_ALIGN.CENTER)],
+    shape(s, MSO_SHAPE.OVAL, 6.32, y0 + 0.14, 0.58, 0.58, fill=NAVY)
+    text(s, 6.32, y0 + 0.14, 0.58, 0.58, [P([("VS", 13, WHITE, True)], align=PP_ALIGN.CENTER)],
          anchor=MSO_ANCHOR.MIDDLE)
 
-    card(s, 7.05, y0, 5.58, 0.95, radius=0.1)
-    rect(s, 7.05, y0, 0.14, 0.95, fill=RED)
-    text(s, 7.35, y0 + 0.12, 5.1, 0.4, [P([("家里很无奈", 15, INK, True),
+    card(s, 7.05, y0, 5.58, 0.86, radius=0.1)
+    rect(s, 7.05, y0, 0.14, 0.86, fill=RED)
+    text(s, 7.35, y0 + 0.1, 5.1, 0.4, [P([("家里很无奈", 15, INK, True),
          ("   端侧落地艰难", 11.5, GRAY, False)])])
-    text(s, 7.35, y0 + 0.52, 5.1, 0.35,
+    text(s, 7.35, y0 + 0.47, 5.1, 0.35,
          [P([("弱算力 / 低延迟 / 高隐私，通用能力难落地", 11, GRAY, False)])])
 
-    # 左：宏观背景 + 产业定位
-    y1 = 2.95
-    card(s, 0.7, y1, 5.05, 3.35, radius=0.06)
-    rect(s, 0.7, y1, 5.05, 0.55, fill=NAVY, rounded=True, radius=0.08)
-    rect(s, 0.7, y1 + 0.28, 5.05, 0.27, fill=NAVY)
-    text(s, 0.95, y1, 4.7, 0.55, [P([("宏观背景与产业定位", 14, WHITE, True)])],
-         anchor=MSO_ANCHOR.MIDDLE)
-    # 大数字
-    text(s, 0.95, y1 + 0.7, 4.6, 0.9,
-         [P([("25.2", 44, BLUE, True), (" 万★", 16, BLUE, True)])])
-    text(s, 0.95, y1 + 1.55, 4.6, 0.35,
-         [P([("OpenClaw 开源星标 —— 通用框架繁荣的缩影", 11, GRAY, False)])])
-    rect(s, 0.95, y1 + 1.95, 4.55, 0.014, fill=LINE)
-    bullets(s, 0.95, y1 + 2.1, 4.6, 1.1, [
-        ("产业定位：", "聚焦家庭场景端侧设备"),
-        ("硬约束：", "弱算力 · 低延迟 · 高隐私"),
-        ("诉求：", "把通用能力可靠地装进嵌入式"),
-    ], size=11.5, gap=5, marker_color=BLUE)
+    # 宏观背景 + 产业定位（整条）
+    y1 = 2.8
+    card(s, 0.7, y1, 11.93, 0.92, radius=0.06)
+    text(s, 1.0, y1 + 0.12, 3.4, 0.55,
+         [P([("25.2", 34, BLUE, True), (" 万★", 14, BLUE, True)])])
+    text(s, 1.02, y1 + 0.6, 3.4, 0.3,
+         [P([("OpenClaw 开源星标 · 通用框架繁荣缩影", 10, GRAY, False)])])
+    rect(s, 4.55, y1 + 0.18, 0.014, 0.56, fill=LINE)
+    text(s, 4.85, y1 + 0.13, 7.6, 0.34,
+         [P([("产业定位  ", 12, INK, True),
+             ("聚焦家庭场景端侧设备（家庭智能体）", 12, GRAY, False)])])
+    text(s, 4.85, y1 + 0.5, 7.6, 0.34,
+         [P([("硬约束  ", 12, INK, True),
+             ("弱算力 · 低延迟 · 高隐私 · 断网可用", 12, GRAY, False)])])
 
-    # 右：三大落地鸿沟
+    # 三大落地鸿沟（结合真实例子）
+    text(s, 0.7, 3.88, 8, 0.32, [P([("三大落地鸿沟", 14, INK, True),
+         ("   —— 结合真实场景说明「为什么落不了地」", 10.5, GRAY, False)])])
     gaps = [
-        ("资源鸿沟", "通用架构依赖云端大算力，无法落地端侧（嵌入式）设备。", RED),
-        ("闭环鸿沟", "迭代周期慢，难以实现「设备感知→实时规划→主动执行」的主动服务闭环。", ORANGE),
-        ("内容鸿沟", "AI 架构文档充满代码细节与「黑话」（幻觉），缺乏顶层抽象，对开发毫无指导意义。", PURPLE),
+        ("资源鸿沟", RED,
+         "通用架构依赖云端大算力与运行时，无法落地端侧嵌入式设备。",
+         "让通用 Agent 跑家庭温控，默认拉起 Python 运行时 + 云端大模型调用，需 ~2GB 内存且必须联网；"
+         "而目标设备仅 Cortex-M 级、RAM 512KB、要求断网可用 —— 直接跑不起来。"),
+        ("闭环鸿沟", ORANGE,
+         "迭代慢，难以实现「感知→规划→执行」的主动服务闭环。",
+         "现有产业 Agent「问一句答一句」，无法在「客厅无人 + 温度>28℃」时主动关空调；"
+         "新增一条主动策略要走两周迭代，做不到实时主动服务。"),
+        ("内容鸿沟", PURPLE,
+         "AI 架构文档满是代码细节与「黑话」，缺乏顶层抽象。",
+         "让 AI 写架构文档，产出 200+ 行函数指针与宏定义，评审时看不出「感知/规划/执行」如何划分，"
+         "对团队开发毫无指导意义。"),
     ]
-    gx, gw = 6.05, 6.58
-    gh, gy = 1.02, y1
-    text(s, gx, gy - 0.02, gw, 0.32, [P([("三大落地鸿沟", 14, INK, True)])])
-    gy += 0.34
-    for i, (t, d, col) in enumerate(gaps):
-        yy = gy + i * (gh + 0.06)
-        card(s, gx, yy, gw, gh, radius=0.09)
-        rect(s, gx, yy, 0.12, gh, fill=col)
-        n = shape(s, MSO_SHAPE.OVAL, gx + 0.28, yy + 0.29, 0.44, 0.44, fill=col)
-        text(s, gx + 0.28, yy + 0.29, 0.44, 0.44,
-             [P([(str(i + 1), 15, WHITE, True)], align=PP_ALIGN.CENTER)], anchor=MSO_ANCHOR.MIDDLE)
-        text(s, gx + 0.92, yy + 0.13, gw - 1.1, 0.34, [P([(t, 14, INK, True)])])
-        text(s, gx + 0.92, yy + 0.46, gw - 1.15, 0.5,
-             [P([(d, 10.5, GRAY, False)], ls=1.02)])
+    gw, gy, gh = 3.87, 4.24, 2.5
+    for i, (t, col, d, ex) in enumerate(gaps):
+        x = 0.7 + i * (gw + 0.13)
+        card(s, x, gy, gw, gh, radius=0.06)
+        rect(s, x, gy, gw, 0.52, fill=col, rounded=True, radius=0.09)
+        rect(s, x, gy + 0.26, gw, 0.26, fill=col)
+        text(s, x + 0.3, gy, gw - 0.5, 0.52,
+             [P([(str(i + 1) + "  " + t, 14.5, WHITE, True)])], anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x + 0.3, gy + 0.64, gw - 0.55, 0.62,
+             [P([(d, 11, INK, False)], ls=1.1)])
+        # 真实场景例子框
+        ey, eh = gy + 1.28, gh - 1.42
+        rect(s, x + 0.18, ey, gw - 0.36, eh, fill=RGBColor(0xF6,0xF8,0xFC),
+             rounded=True, radius=0.06)
+        text(s, x + 0.38, ey + 0.12, gw - 0.7, 0.28,
+             [P([("真实场景", 10, col, True)])])
+        text(s, x + 0.38, ey + 0.42, gw - 0.72, eh - 0.5,
+             [P([(ex, 9.8, GRAY, False)], ls=1.16)])
 
     footer_clean(s, "01")
     return s
@@ -412,53 +423,60 @@ def build_p2(prs):
     page_bg(s)
     header(s, "第一章 · 背景、痛点与目标", "痛点深挖与破局目标", BLUE)
 
-    # 左侧：两大痛点
-    text(s, 0.7, 1.8, 5.5, 0.34, [P([("内部质量之痛", 15, RED, True),
-         ("   宣战对象：AI 的不可控性与流程合规性", 11, GRAY, False)])])
+    # 统一需求场景（贯穿全篇的例子）
+    rect(s, 0.7, 1.78, 11.93, 0.56, fill=NAVY, rounded=True, radius=0.1)
+    rect(s, 0.7, 1.78, 0.14, 0.56, fill=ORANGE)
+    text(s, 1.05, 1.78, 11.4, 0.56,
+         [P([("统一需求场景   ", 12, ORANGE, True),
+             ("为家庭端侧设备新增「人员存在感知」功能 —— 看普通 AI 直接生成会发生什么",
+              12.5, INK_ON, False)])], anchor=MSO_ANCHOR.MIDDLE)
+
+    # 两大痛点（真实症状 + 量化后果）
     pains = [
-        ("工程质量之痛", "AI 生成的代码架构不断腐化——缺乏约束、随意引入依赖；代码风格与测试覆盖不符合公司既定流程要求。"),
-        ("设计失效之痛", "AI 写的架构文档像「流水账式的代码说明书」，无法作为契约去指导各子系统开发。"),
+        ("工程质量之痛", "架构腐化 + 流程不合规", RED, [
+            "普通 AI 在感知模块内直接 new 网络客户端拉云端模型、动态 malloc 特征缓存、绕过 HAL 直读寄存器",
+            "后果①  模块间产生循环依赖，RAM 峰值 210KB → 290KB，超 256KB 端侧上限",
+            "后果②  无单元测试、commit 仅写「fix」；CI 报 47 处告警、覆盖率 38%，被门禁打回返工",
+        ]),
+        ("设计失效之痛", "文档黑话，无法作契约", ORANGE, [
+            "要一份可评审的感知子系统设计，AI 却交付 3 页 typedef 与回调指针（如 void(*on_data)(ctx*)）",
+            "评审会开 2 小时，仍在争论「这个回调到底属于哪个模块」",
+            "文档无法作为契约，拆分给感知/规划/执行子团队并行开发",
+        ]),
     ]
-    py = 2.25
-    for t, d in pains:
-        card(s, 0.7, py, 5.55, 1.62, radius=0.07)
-        rect(s, 0.7, py, 0.14, 1.62, fill=RED)
-        shp = shape(s, MSO_SHAPE.OVAL, 0.98, py + 0.26, 0.5, 0.5, fill=RGBColor(0xFD,0xE9,0xE9))
-        text(s, 0.98, py + 0.26, 0.5, 0.5, [P([("!", 20, RED, True)], align=PP_ALIGN.CENTER)],
-             anchor=MSO_ANCHOR.MIDDLE)
-        text(s, 1.65, py + 0.2, 4.4, 0.4, [P([(t, 15.5, INK, True)])])
-        text(s, 1.65, py + 0.62, 4.5, 0.9, [P([(d, 11.5, GRAY, False)], ls=1.12)])
-        py += 1.78
+    pw, py, ph = 5.9, 2.56, 2.55
+    for i, (t, sub, col, its) in enumerate(pains):
+        x = 0.7 + i * (pw + 0.13)
+        card(s, x, py, pw, ph, radius=0.06)
+        rect(s, x, py, 0.14, ph, fill=col)
+        shape(s, MSO_SHAPE.OVAL, x + 0.32, py + 0.28, 0.46, 0.46,
+              fill=RGBColor(0xFD, 0xE9, 0xE9) if col == RED else RGBColor(0xFF, 0xF1, 0xDC))
+        text(s, x + 0.32, py + 0.28, 0.46, 0.46,
+             [P([("!", 19, col, True)], align=PP_ALIGN.CENTER)], anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x + 0.92, py + 0.24, pw - 1.1, 0.34, [P([(t, 15.5, INK, True)])])
+        text(s, x + 0.92, py + 0.58, pw - 1.1, 0.3, [P([(sub, 11, col, True)])])
+        bullets(s, x + 0.34, py + 1.02, pw - 0.6, 1.5, its,
+                size=10.3, gap=6, marker="›", marker_color=col, ls=1.12)
 
-    # 中间箭头
-    ar = shape(s, MSO_SHAPE.RIGHT_ARROW, 6.42, 3.35, 0.95, 0.85, fill=NAVY)
-    text(s, 6.28, 4.2, 1.25, 0.3, [P([("破局", 12, INK, True)], align=PP_ALIGN.CENTER)])
-
-    # 右侧：破局目标
-    text(s, 7.55, 1.8, 5.1, 0.34, [P([("两大破局目标", 15, GREEN, True),
-         ("   从「能用」到「可靠」", 11, GRAY, False)])])
+    # 破局目标 banner（两目标）
+    by = 5.38
+    text(s, 0.7, by, 8, 0.3, [P([("破局目标", 14, GREEN, True),
+         ("   从「能用（可用）」到「符合产业标准（可靠）」", 10.5, GRAY, False)])])
     goals = [
-        ("快速借鉴", "利用 AI 对业界开源（Superpowers / OpenClaw）进行快速洞察与借鉴。", TEAL),
-        ("可靠落地", "利用专业 Skill（GC-SOP）将 AI 代码从「能用（可用）」变为「符合产业标准（可靠）」。", GREEN),
+        ("快速借鉴", "用 AI 快速洞察、借鉴业界开源（Superpowers / OpenClaw）", TEAL),
+        ("可靠落地", "用专业 Skill —— GC-SOP，把上面每一处问题在生成时约束住", GREEN),
     ]
-    gy = 2.25
-    for t, d, col in goals:
-        card(s, 7.35, gy, 5.28, 1.62, radius=0.07)
-        rect(s, 7.35, gy, 0.14, 1.62, fill=col)
-        shp = shape(s, MSO_SHAPE.OVAL, 7.63, gy + 0.26, 0.5, 0.5, fill=RGBColor(0xE6,0xF7,0xF0))
-        text(s, 7.63, gy + 0.26, 0.5, 0.5, [P([("✓", 18, col, True)], align=PP_ALIGN.CENTER)],
-             anchor=MSO_ANCHOR.MIDDLE)
-        text(s, 8.3, gy + 0.2, 4.1, 0.4, [P([(t, 15.5, INK, True)])])
-        text(s, 8.3, gy + 0.62, 4.2, 0.9, [P([(d, 11.5, GRAY, False)], ls=1.12)])
-        gy += 1.78
+    gw = 5.9
+    for i, (t, d, col) in enumerate(goals):
+        x = 0.7 + i * (gw + 0.13)
+        card(s, x, by + 0.36, gw, 1.02, radius=0.08)
+        rect(s, x, by + 0.36, 0.14, 1.02, fill=col)
+        shape(s, MSO_SHAPE.OVAL, x + 0.32, by + 0.63, 0.48, 0.48, fill=RGBColor(0xE6, 0xF7, 0xF0))
+        text(s, x + 0.32, by + 0.63, 0.48, 0.48,
+             [P([("✓", 17, col, True)], align=PP_ALIGN.CENTER)], anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x + 0.94, by + 0.48, gw - 1.1, 0.34, [P([(t, 14, INK, True)])])
+        text(s, x + 0.94, by + 0.82, gw - 1.15, 0.5, [P([(d, 10.8, GRAY, False)], ls=1.08)])
 
-    # 底部结论 banner
-    rect(s, 0.7, 5.95, 11.93, 0.85, fill=NAVY, rounded=True, radius=0.1)
-    rect(s, 0.7, 5.95, 0.14, 0.85, fill=ORANGE)
-    text(s, 1.05, 5.95, 11.4, 0.85,
-         [P([("逻辑主线：", 13, ORANGE, True),
-             ("从「外部环境」转向「内部质量」——明确宣战对象是 AI 的不可控性与流程合规性。",
-              13, INK_ON, False)])], anchor=MSO_ANCHOR.MIDDLE)
     footer_clean(s, "02")
     return s
 
@@ -593,6 +611,68 @@ def build_p4(prs):
     return s
 
 
+def build_p_why(prs):
+    """为什么是 GC-SOP：把第一章的痛点逐条映射到 GC-SOP 对策与「为什么有效」。"""
+    s = slide_blank(prs)
+    page_bg(s)
+    header(s, "第二章 · 解题思路与架构定义", "为什么是 GC-SOP：从痛点到确定性对策", TEAL)
+
+    # 核心机理 banner
+    rect(s, 0.7, 1.76, 11.93, 0.66, fill=NAVY, rounded=True, radius=0.08)
+    rect(s, 0.7, 1.76, 0.14, 0.66, fill=ORANGE)
+    text(s, 1.05, 1.76, 11.4, 0.66,
+         [P([("核心机理   ", 12.5, ORANGE, True),
+             ("GC-SOP 把「隐性规则」编译为「机器可执行门禁」并注入生成回路——在『生成时』预防，"
+              "而非『评审后』补救（Shift-Left）。", 12, INK_ON, False)], ls=1.05)],
+         anchor=MSO_ANCHOR.MIDDLE)
+
+    # 列标题
+    cols = [(0.92, 3.5, "痛点 · 真实场景"),
+            (4.52, 2.95, "难点 · 为什么难解"),
+            (7.57, 2.68, "GC-SOP 对策（Skill）"),
+            (10.35, 2.18, "为什么有效")]
+    hy = 2.58
+    for cx, cw, ct in cols:
+        text(s, cx, hy, cw, 0.3, [P([(ct, 11, GRAY, True)])])
+
+    rows = [
+        (RED,
+         "新增功能随手引依赖、绕过分层，RAM 210KB→290KB 超 256KB 上限。",
+         "端侧资源边界是隐性知识，AI 无从感知；人工 review 滞后且成本高。",
+         "【架构防腐 Skill】注入资源预算表 + 依赖白名单，生成后自动估算 RAM/ROM 与依赖方向，超限即阻断。",
+         "违规在生成时即被拦截，架构不再腐化。"),
+        (BLUE,
+         "架构文档 = 200+ 行函数指针，看不出子系统边界。",
+         "AI 天生倾向堆实现细节，「顶层抽象」无统一标准、靠人订正不可复现。",
+         "【文档去黑话 Skill】强制 4+1 视图 / UML + 业务语言，禁止粘贴实现代码充当设计。",
+         "文档可评审、可当契约分派，评审提效。"),
+        (ORANGE,
+         "无单测、commit「fix」、CI 47 告警、覆盖率 38%，被门禁打回。",
+         "公司门禁散落在文档与口口相传，AI 不知道、每人执行标准不一。",
+         "【流程合规 Skill】把「零告警 / 覆盖率≥80% / commit 规范」写成生成规则并自动生成测试桩。",
+         "一次通过门禁，返工大幅下降。"),
+    ]
+    ry, rh = 2.9, 1.22
+    for i, (col, a, b, c, d) in enumerate(rows):
+        y = ry + i * (rh + 0.08)
+        card(s, 0.7, y, 11.93, rh, radius=0.05)
+        rect(s, 0.7, y, 0.12, rh, fill=col)
+        # 分隔线
+        for sx in (4.42, 7.47, 10.25):
+            rect(s, sx, y + 0.16, 0.01, rh - 0.32, fill=LINE)
+        text(s, 0.92, y + 0.14, 3.42, rh - 0.24, [P([(a, 10, INK, False)], ls=1.14)])
+        text(s, 4.52, y + 0.14, 2.85, rh - 0.24, [P([(b, 10, GRAY, False)], ls=1.14)])
+        text(s, 7.57, y + 0.14, 2.6, rh - 0.24, [P([(c, 10, INK, False)], ls=1.14)])
+        # 为什么有效（绿色收益）
+        rect(s, 10.33, y + 0.13, 2.16, rh - 0.26, fill=RGBColor(0xE9, 0xF9, 0xF0),
+             rounded=True, radius=0.08)
+        text(s, 10.48, y + 0.2, 1.9, rh - 0.36,
+             [P([(d, 10, GREEN, True)], ls=1.14)], anchor=MSO_ANCHOR.MIDDLE)
+
+    footer_clean(s, "05")
+    return s
+
+
 # ----------------------------------------------------------------------------
 # 第三章（模板骨架 —— 内容由使用者补充）
 # ----------------------------------------------------------------------------
@@ -642,7 +722,7 @@ def build_p5_tmpl(prs):
         placeholder(s, x + 0.18, cy + 1.08, cw - 0.36, ch - 1.26,
                     "补充：具体机制 / 强制检查项 / 触发条件 / 示例。",
                     tag="待补充")
-    footer_clean(s, "05")
+    footer_clean(s, "06")
     return s
 
 
@@ -682,7 +762,7 @@ def build_p6_tmpl(prs):
         text(s, x + 0.4, ky + 0.6, kw - 0.6, 0.7, [P([(v, 24, col, True)])])
         text(s, x + kw - 2.0, ky + 0.2, 1.8, 0.3,
              [P([("（示例数据·可替换）", 9, GRAY_L, False)], align=PP_ALIGN.RIGHT)])
-    footer_clean(s, "06")
+    footer_clean(s, "07")
     return s
 
 
@@ -719,7 +799,7 @@ def build_p7_tmpl(prs):
         text(s, x + 0.35, 6.02, 3.0, 0.82, [P([(t, 12.5, GRAY, True)])], anchor=MSO_ANCHOR.MIDDLE)
         text(s, x + kw - 2.6, 6.02, 2.4, 0.82,
              [P([(v, 22, col, True)], align=PP_ALIGN.RIGHT)], anchor=MSO_ANCHOR.MIDDLE)
-    footer_clean(s, "07")
+    footer_clean(s, "08")
     return s
 
 
@@ -777,7 +857,7 @@ def build_final(prs):
 
     # 收尾语 banner
     rect(s, 0.7, 6.75, 11.93, 0.12, fill=PURPLE, rounded=True, radius=0.5)
-    footer_clean(s, "08")
+    footer_clean(s, "09")
     return s
 
 
@@ -808,9 +888,10 @@ def main():
     build_p2(prs)
 
     build_divider(prs, "02", "解题思路与架构定义",
-                  "洞察先行 · 架构定义 · 规范驱动", TEAL)
+                  "洞察先行 · 架构定义 · 规范驱动 · 痛点到对策", TEAL)
     build_p3(prs)
     build_p4(prs)
+    build_p_why(prs)
 
     build_divider(prs, "03", "GC-SOP 的实践、创新与拓展",
                   "重点章节 · 以下 3 页为模板，内容由使用者补充", ORANGE)

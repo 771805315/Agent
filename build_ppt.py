@@ -13,6 +13,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
@@ -570,6 +571,14 @@ def export_pages(page_count: int) -> list[Path]:
         if xvfb:
             cmd = [xvfb, "-a", *cmd]
         subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        with Image.open(output) as exported:
+            if exported.size != (PW, PH):
+                if exported.width <= PW and exported.height <= PH:
+                    canvas = Image.new("RGB", (PW, PH), NAVY)
+                    canvas.paste(exported.convert("RGB"), ((PW - exported.width) // 2, (PH - exported.height) // 2))
+                    canvas.save(output)
+                else:
+                    exported.convert("RGB").resize((PW, PH), Image.Resampling.LANCZOS).save(output)
         outputs.append(output)
     return outputs
 

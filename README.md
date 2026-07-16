@@ -13,7 +13,8 @@
 | `Agent架构从洞察到工程化落地.pptx` | 主交付物，16:9，共 11 页，**全部原生形状/文本框，可编辑**。 |
 | `build_ppt.py` | 上述 PPT 的生成脚本；修改后重新运行即可再生成 PPTX。 |
 | `GC-SOP溯源之路.pptx` | 溯源之路专题，16:9，共 9 页，**全部原生形状/文本框，可编辑**；纯白背景 + 微软雅黑 + 红色标题风格。 |
-| `build_journey_ppt.py` | 「溯源之路」PPT 的生成脚本（`python3 build_journey_ppt.py`）。 |
+| `GC-SOP溯源之路-一页版.pptx` | 溯源之路**一页总览**（六阶段 × 四列原生可编辑表格），单页表达完整故事。 |
+| `build_journey_ppt.py` | 「溯源之路」PPT 生成脚本，一次生成 9 页版与一页版（`python3 build_journey_ppt.py`）。 |
 
 ## 幻灯片结构（共 11 页）
 

@@ -32,6 +32,7 @@ from pptx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "GC-SOP溯源之路.pptx"
+OUT_ONE = ROOT / "GC-SOP溯源之路-一页版.pptx"
 
 SW, SH = 13.333, 7.5
 FONT = "微软雅黑"
@@ -420,6 +421,102 @@ def summary(prs):
              12.5, BLACK, False, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, mleft=0.2)
 
 
+def set_cell(cell, lines, size=10, color=BLACK, bold=False, fill=WHITE,
+             align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.02):
+    cell.fill.solid()
+    cell.fill.fore_color.rgb = fill
+    cell.vertical_anchor = anchor
+    cell.margin_left = Inches(0.09)
+    cell.margin_right = Inches(0.07)
+    cell.margin_top = Inches(0.03)
+    cell.margin_bottom = Inches(0.03)
+    tf = cell.text_frame
+    tf.word_wrap = True
+    if isinstance(lines, str):
+        lines = [lines]
+    for i, ln in enumerate(lines):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = align
+        p.line_spacing = line_spacing
+        p.space_after = Pt(1)
+        if isinstance(ln, (list, tuple)) and ln and isinstance(ln[0], (list, tuple)):
+            for r in ln:
+                run = p.add_run()
+                _set_run(run, r[0], r[1] if len(r) > 1 else size,
+                         r[2] if len(r) > 2 else color, r[3] if len(r) > 3 else bold)
+        else:
+            run = p.add_run()
+            _set_run(run, ln if isinstance(ln, str) else ln[0], size, color, bold)
+
+
+# 一页版内容（六阶段 × 四列，精简至单页）
+ONEPAGE_ROWS = [
+    ("阶段一 · 野蛮生长",
+     "人澄清需求 + 人设计方案 + Vibe Coding",
+     "AI 偷懒、目标偏离：只顾局部实现、忘记系统顶层目标，产出“能用但不对”的废代码",
+     [(("需要「过程约束」", 10.5, BLUE, True),), (("不能任由 AI 自由发挥", 10, BLACK),)]),
+    ("阶段二 · 盲目引入开源范式",
+     "强行套用 OpenSpec 规范",
+     "设计考虑不充分：子模块分解过简、缺 L3/L4 详细设计，文档沦为“代码堆砌”，无法指导开发",
+     [(("贴合嵌入式场景的软件设计规范", 10.5, BLUE, True),), (("关注接口契约与生命周期", 10, BLACK),)]),
+    ("阶段三 · 自研设计规范（应对 C++ 复杂性）",
+     "自定义 软件设计 Spec + TDD",
+     "流程面已解决，但落地 C++ 时：接口隔离、内存生命周期、RAII 层出不穷，缺乏通用解法",
+     [(("交付「工具箱」", 10.5, BLUE, True),), (("可复用 C++ 代码模板 + 设计模式库", 10, BLACK),)]),
+    ("阶段四 · 前置澄清（应对模糊需求）",
+     "自定义 澄清需求 Skill",
+     "需求源头模糊：子系统依赖 / 异构硬件适配没理清，模糊点拖到编码才暴露，返工严重",
+     [(("交付「快慢思考」", 10.5, BLUE, True),), (("强制深度推演，模糊点消灭在设计前", 10, BLACK),)]),
+    ("阶段五 · 串联成链（单点变体系）",
+     "尝试 系列化 SOP",
+     "单点 Skill 好但推广极难：缺一键启动引导，需打通 头脑风暴→澄清→设计→开发 全流程",
+     [(("交付「Harness 工作流」+ 回放", 10.5, BLUE, True),), (("大模型回放与垂域查询，决策可追溯", 10, BLACK),)]),
+    ("阶段六 · 质量闭环（测试左移）",
+     "开发 系统测试 Skill",
+     "测试用例与架构设计文档脱节，测试覆盖不全",
+     [(("消费澄清 + 设计文档", 10.5, BLUE, True),), (("自动生成达标测试用例 + 测试报告", 10, BLACK),)]),
+]
+
+
+def one_pager(prs):
+    s = new_slide(prs)
+    bg(s)
+    title_block(s, "溯源之路：触发 GC-SOP 的故事（一页总览）",
+                [(("六个演进阶段，每一次痛点倒逼出一件交付物 —— ", 14, BLACK),
+                  ("做法(痛点) → 暴露的问题 → 倒逼出的能力/交付物，累积成 GC-SOP。", 14, BLACK, True))])
+
+    heads = ["演进阶段", "当时的做法（痛点）", "暴露出什么问题？", "倒逼出的能力 / 交付物"]
+    col_w = [2.35, 2.95, 4.0, 3.03]
+    rows = len(ONEPAGE_ROWS) + 1
+    tbl_x, tbl_y, tbl_w, tbl_h = 0.5, 2.02, sum(col_w), 4.35
+    gtbl = s.shapes.add_table(rows, 4, Inches(tbl_x), Inches(tbl_y),
+                              Inches(tbl_w), Inches(tbl_h)).table
+    gtbl.first_row = False
+    gtbl.horz_banding = False
+    for j, w in enumerate(col_w):
+        gtbl.columns[j].width = Inches(w)
+    gtbl.rows[0].height = Inches(0.45)
+    for r in range(1, rows):
+        gtbl.rows[r].height = Inches(0.65)
+
+    for j, h in enumerate(heads):
+        set_cell(gtbl.cell(0, j), h, 11.5, WHITE, True, RED, PP_ALIGN.CENTER)
+    for r, row in enumerate(ONEPAGE_ROWS, start=1):
+        stage, do, prob, deliv = row
+        band = GRAY_BG if r % 2 else WHITE
+        set_cell(gtbl.cell(r, 0), [(stage, 10.5, RED_DK, True)], fill=RED_BG,
+                 align=PP_ALIGN.LEFT)
+        set_cell(gtbl.cell(r, 1), do, 10, BLACK, False, band, PP_ALIGN.LEFT)
+        set_cell(gtbl.cell(r, 2), prob, 9.7, BLACK, False, band, PP_ALIGN.LEFT)
+        set_cell(gtbl.cell(r, 3), deliv, 10, BLACK, False,
+                 RGBColor(0xEC, 0xEF, 0xFC), PP_ALIGN.LEFT)
+
+    banner = rect(s, 0.5, 6.55, sum(col_w), 0.6, RED, None, rounded=True, radius=0.1)
+    set_text(banner, [(("六件交付物累积 = ", 14, WHITE, True),
+                       ("GC-SOP（研发作业全流程增强套件·设计完成即交付）", 14, WHITE, True))],
+             14, WHITE, True)
+
+
 def build():
     prs = Presentation()
     prs.slide_width = Inches(SW)
@@ -431,6 +528,13 @@ def build():
     summary(prs)
     prs.save(OUT)
     print(f"已生成: {OUT}  （共 {len(prs.slides)} 页）")
+
+    prs2 = Presentation()
+    prs2.slide_width = Inches(SW)
+    prs2.slide_height = Inches(SH)
+    one_pager(prs2)
+    prs2.save(OUT_ONE)
+    print(f"已生成: {OUT_ONE}  （共 {len(prs2.slides)} 页）")
 
 
 if __name__ == "__main__":
